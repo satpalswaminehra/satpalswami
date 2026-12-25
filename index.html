@@ -29,6 +29,14 @@
     .skill-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.skill-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:23px}.skill-box h3{font:700 1rem Manrope;margin:0 0 16px}.skill-pills{display:flex;flex-wrap:wrap;gap:8px}.skill-pills span{background:#252525;border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:7px 10px;font-size:.77rem;color:#d0d1d4}
     .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.edu{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.edu .year{color:var(--gold);font-size:.76rem;font-weight:700}.edu h3{font:700 1.05rem Manrope;margin:5px 0}.edu p{color:var(--muted);font-size:.85rem;margin:0}
     .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.gallery-item{padding:0;border:1px solid var(--line);background:var(--panel);border-radius:15px;overflow:hidden;cursor:zoom-in;min-height:190px}.gallery-item img{width:100%;height:230px;object-fit:cover;transition:transform .5s,filter .3s;filter:saturate(.78)}.gallery-item:hover img{transform:scale(1.045);filter:saturate(1)}.gallery-note{color:var(--muted);font-size:.78rem;margin-top:17px}
+    .sheru-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+    .sheru-photo{position:relative;border:1px solid rgba(201,164,92,.28);border-radius:22px;overflow:hidden;background:var(--panel);min-height:300px;box-shadow:0 18px 45px #0005}
+    .sheru-photo img{width:100%;height:100%;min-height:360px;max-height:490px;object-fit:cover;transition:transform .65s,filter .35s;filter:saturate(.88)}
+    .sheru-photo:hover img{transform:scale(1.035);filter:saturate(1)}
+    .sheru-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:35px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82));font:700 .9rem Manrope;color:#fff}
+    .sheru-intro{margin-top:24px;padding:24px 26px;border:1px solid rgba(201,164,92,.2);border-radius:18px;background:linear-gradient(120deg,rgba(201,164,92,.09),rgba(255,255,255,.018));color:#c5c6ca}
+    .sheru-intro strong{color:var(--gold2)}
+    @media(max-width:700px){.sheru-grid{grid-template-columns:1fr;gap:14px}.sheru-photo img{min-height:300px;height:340px}}
     .contact-panel{background:linear-gradient(135deg,#1d1b17,#171717 55%,#202020);border:1px solid rgba(201,164,92,.25);border-radius:28px;padding:clamp(28px,5vw,58px);display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}.contact-panel h2{font:800 clamp(2.2rem,5vw,4rem)/1.02 Manrope;letter-spacing:-.06em;margin:12px 0}.contact-panel p{color:var(--muted);max-width:550px}.contact-links{display:grid;gap:12px}.contact-link{display:flex;align-items:center;gap:13px;padding:14px 16px;background:#25231f;border:1px solid rgba(255,255,255,.07);border-radius:13px;font-size:.85rem}.contact-link span{color:var(--gold);font-size:1.1rem}.contact-link small{display:block;color:var(--muted);font-size:.7rem}
     footer{padding:30px 0;color:var(--muted);font-size:.78rem}.footer-row{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-brand{font:700 .9rem Manrope;color:var(--text);letter-spacing:.08em}
     .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;padding:25px;z-index:50}.lightbox.open{display:flex}.lightbox img{max-width:min(900px,92vw);max-height:86vh;border-radius:12px;object-fit:contain}.lightbox button{position:absolute;top:22px;right:24px;background:#222;border:1px solid var(--line);color:white;border-radius:50%;width:42px;height:42px;font-size:1.3rem;cursor:pointer}
@@ -82,7 +90,7 @@
       <a class="brand" href="#home" aria-label="Satpal Swami home"><span class="brand-mark">S</span><span class="brand-name">SATPAL <em>SWAMI</em></span></a>
       <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#maritime">Maritime</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a class="nav-cta" href="#contact">Let's Connect ↗</a>
+        <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#maritime">Maritime</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="#sheru">Sheru</a><a class="nav-cta" href="#contact">Let's Connect ↗</a>
       </div>
     </nav>
   </header>
@@ -201,6 +209,15 @@
         <article class="card reveal"><div class="card-icon">♡</div><h3>Sheru</h3><p>Life outside work is brighter with my dog, Sheru.</p></article>
         <article class="card reveal"><div class="card-icon">✧</div><h3>Continuous Learning</h3><p>Discovering new ideas, learning technologies and finding better ways to solve everyday problems.</p></article>
       </div>
+    </div></section>
+
+    <section class="section" id="sheru"><div class="container">
+      <div class="section-head reveal"><div class="eyebrow">A special part of life</div><h2>My best friend, <span class="gold">Sheru.</span></h2><p>Some moments deserve a place of their own. Meet Sheru, my loyal companion and a happy part of life beyond work.</p></div>
+      <div class="sheru-grid">
+        <figure class="sheru-photo reveal"><button class="gallery-item" type="button" aria-label="View Sheru photo 1" style="display:block;width:100%;height:100%;border:0;border-radius:0;min-height:360px"><img loading="lazy" src="https://raw.githubusercontent.com/satpalswaminehra/satpalswami/main/sheru.jpg" alt="Sheru — Satpal Swami's dog"><figcaption>Sheru · My loyal companion</figcaption></button></figure>
+        <figure class="sheru-photo reveal"><button class="gallery-item" type="button" aria-label="View Sheru photo 2" style="display:block;width:100%;height:100%;border:0;border-radius:0;min-height:360px"><img loading="lazy" src="https://raw.githubusercontent.com/satpalswaminehra/satpalswami/main/sheru1.jpeg" alt="Sheru — a favourite moment"><figcaption>Little moments with Sheru</figcaption></button></figure>
+      </div>
+      <div class="sheru-intro reveal"><strong>Life beyond the routine:</strong> Travel, new experiences and time with Sheru remind me to enjoy the simple things along the way.</div>
     </div></section>
 
     <section class="section" id="contact"><div class="container">
