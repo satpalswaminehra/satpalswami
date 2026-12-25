@@ -32,7 +32,6 @@ Import this repository into Vercel and use the repository root as the project ro
 
 ## Notes
 - The site does not include a bilingual switch or downloadable profile PDF, as requested.
-- No AI Office content is included.
 - No database, existing StudentHubHelp infrastructure, DNS or email configuration is modified.
 - The contact email and social links are displayed as supplied.
 - Add verified certificate scans or further project URLs only after they are provided.
