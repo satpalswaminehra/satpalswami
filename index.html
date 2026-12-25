@@ -32,6 +32,9 @@
     .sheru-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
     .sheru-photo{position:relative;border:1px solid rgba(201,164,92,.28);border-radius:22px;overflow:hidden;background:var(--panel);min-height:300px;box-shadow:0 18px 45px #0005}
     .sheru-photo img{width:100%;height:100%;min-height:360px;max-height:490px;object-fit:cover;transition:transform .65s,filter .35s;filter:saturate(.88)}
+    .sheru-photo--full{background:radial-gradient(ellipse at center,#252525,#101010)}
+    .sheru-photo--full .gallery-item img{height:490px;min-height:360px;max-height:490px;object-fit:contain;background:#101010}
+    #sheru{scroll-margin-top:28px}
     .sheru-photo:hover img{transform:scale(1.035);filter:saturate(1)}
     .sheru-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:35px 20px 18px;background:linear-gradient(transparent,rgba(0,0,0,.82));font:700 .9rem Manrope;color:#fff}
     .sheru-intro{margin-top:24px;padding:24px 26px;border:1px solid rgba(201,164,92,.2);border-radius:18px;background:linear-gradient(120deg,rgba(201,164,92,.09),rgba(255,255,255,.018));color:#c5c6ca}
@@ -214,7 +217,7 @@
     <section class="section" id="sheru"><div class="container">
       <div class="section-head reveal"><div class="eyebrow">A special part of life</div><h2>My best friend, <span class="gold">Sheru.</span></h2><p>Some moments deserve a place of their own. Meet Sheru, my loyal companion and a happy part of life beyond work.</p></div>
       <div class="sheru-grid">
-        <figure class="sheru-photo reveal"><button class="gallery-item" type="button" aria-label="View Sheru photo 1" style="display:block;width:100%;height:100%;border:0;border-radius:0;min-height:360px"><img loading="lazy" src="https://raw.githubusercontent.com/satpalswaminehra/satpalswami/main/sheru.jpg" alt="Sheru — Satpal Swami's dog"><figcaption>Sheru · My loyal companion</figcaption></button></figure>
+        <figure class="sheru-photo sheru-photo--full reveal"><button class="gallery-item" type="button" aria-label="View Sheru photo 1" style="display:block;width:100%;height:100%;border:0;border-radius:0;min-height:360px"><img loading="lazy" src="https://raw.githubusercontent.com/satpalswaminehra/satpalswami/main/sheru.jpg" alt="Sheru — Satpal Swami's dog"><figcaption>Sheru · My loyal companion</figcaption></button></figure>
         <figure class="sheru-photo reveal"><button class="gallery-item" type="button" aria-label="View Sheru photo 2" style="display:block;width:100%;height:100%;border:0;border-radius:0;min-height:360px"><img loading="lazy" src="https://raw.githubusercontent.com/satpalswaminehra/satpalswami/main/sheru1.jpeg" alt="Sheru — a favourite moment"><figcaption>Little moments with Sheru</figcaption></button></figure>
       </div>
       <div class="sheru-intro reveal"><strong>Life beyond the routine:</strong> Travel, new experiences and time with Sheru remind me to enjoy the simple things along the way.</div>
@@ -238,7 +241,10 @@
   <script>
     const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
     menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+    navLinks.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',event=>{
+      const target=document.getElementById(a.getAttribute('href').slice(1));
+      if(target){event.preventDefault();navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';const top=target.getBoundingClientRect().top+window.scrollY-22;window.scrollTo({top,behavior:'smooth'});}
+    }));
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage');
@@ -247,7 +253,7 @@
     document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
     lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeLightbox();navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}});
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',event=>{const target=document.querySelector(a.getAttribute('href'));if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth'});}}));
+    // Internal navigation is handled by the explicit nav-link scroll handler above.
 
     const progressBar=document.getElementById('scrollProgress');
     const updateScrollProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const pct=max>0?(window.scrollY/max)*100:0;progressBar.style.width=pct+'%';};
