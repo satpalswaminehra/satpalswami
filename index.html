@@ -84,6 +84,22 @@
     @media(max-width:700px){.hero-frame{animation:none}.hero:before{right:-390px}.scroll-progress{height:2px}}
     @media(prefers-reduced-motion:reduce){.hero-frame,.hero:before{animation:none!important}.reveal{filter:none!important}}
 
+    /* Reliable responsive navigation: tablet + mobile */
+    .nav{z-index:300}
+    .menu-btn{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    .nav-links a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+    @media(max-width:900px){
+      .nav{height:70px}
+      .menu-btn{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:44px;font-size:1.35rem;position:relative;z-index:310}
+      .nav-links{display:none!important;position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:305;background:#171717;border:1px solid rgba(201,164,92,.3);border-radius:16px;padding:16px;box-shadow:0 18px 45px rgba(0,0,0,.55);flex-direction:column;align-items:stretch;gap:4px;max-height:calc(100vh - 100px);overflow-y:auto}
+      .nav-links.open{display:flex!important;pointer-events:auto}
+      .nav-links a{display:flex;align-items:center;min-height:46px;padding:10px 12px;font-size:.95rem;border-radius:9px}
+      .nav-links a:hover,.nav-links a:focus-visible{background:rgba(201,164,92,.1);outline:none}
+      .nav-links a:not(.nav-cta):after{display:none}
+      .nav-links .nav-cta{justify-content:center;margin-top:5px}
+    }
+    @media(max-width:390px){.brand{gap:8px}.brand-name{font-size:.82rem;letter-spacing:.07em}.brand-mark{width:34px;height:34px}}
+
   </style>
 </head>
 <body>
@@ -91,9 +107,9 @@
   <header class="topbar">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Satpal Swami home"><span class="brand-mark">S</span><span class="brand-name">SATPAL <em>SWAMI</em></span></a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false"><span aria-hidden="true">☰</span></button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#maritime">Maritime</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="https://satpalswaminehra.github.io/satpalswami/#sheru" class="sheru-nav-link">Sheru</a><a class="nav-cta" href="#contact">Let's Connect ↗</a>
+        <a href="#about">About</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#maritime">Maritime</a><a href="#skills">Skills</a><a href="#gallery">Gallery</a><a href="#sheru" class="sheru-nav-link" data-scroll-target="sheru">Sheru</a><a class="nav-cta" href="#contact">Let's Connect ↗</a>
       </div>
     </nav>
   </header>
@@ -240,13 +256,20 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded gallery image"><button id="lightboxClose" aria-label="Close image">×</button><img id="lightboxImage" alt="Expanded personal photo"></div>
   <script>
     const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
-    menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
-    // Keep anchor navigation native and reliable; only close the mobile menu after a selection.
-    navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-      navLinks.classList.remove('open');
-      menuBtn.setAttribute('aria-expanded','false');
-      menuBtn.textContent='☰';
-    }));
+    const closeMenu=()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation');menuBtn.innerHTML='<span aria-hidden="true">☰</span>';};
+    const openMenu=()=>{navLinks.classList.add('open');menuBtn.setAttribute('aria-expanded','true');menuBtn.setAttribute('aria-label','Close navigation');menuBtn.innerHTML='<span aria-hidden="true">×</span>';};
+    menuBtn.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();navLinks.classList.contains('open')?closeMenu():openMenu();});
+    navLinks.addEventListener('click',event=>{
+      const link=event.target.closest('a');
+      if(!link)return;
+      const targetId=link.dataset.scrollTarget || (link.hash ? link.hash.slice(1) : '');
+      if(targetId){
+        const target=document.getElementById(targetId);
+        if(target){event.preventDefault();closeMenu();history.replaceState(null,'','#'+targetId);target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});}
+      }else{closeMenu();}
+    });
+    document.addEventListener('click',event=>{if(!navLinks.contains(event.target)&&!menuBtn.contains(event.target))closeMenu();});
+    window.addEventListener('resize',()=>{if(window.innerWidth>900)closeMenu();});
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});
     document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
     const lightbox=document.getElementById('lightbox'),lightboxImage=document.getElementById('lightboxImage');
@@ -254,8 +277,8 @@
     function closeLightbox(){lightbox.classList.remove('open');lightboxImage.src='';}
     document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
     lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
-    document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeLightbox();navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}});
-    // Internal navigation is handled by the explicit nav-link scroll handler above.
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeLightbox();navLinks.classList.remove('open');closeMenu();}});
+    // All in-page navigation is handled by the navLinks click handler above.
 
     const progressBar=document.getElementById('scrollProgress');
     const updateScrollProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const pct=max>0?(window.scrollY/max)*100:0;progressBar.style.width=pct+'%';};
