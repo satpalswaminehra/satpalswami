@@ -36,9 +36,47 @@
     @media(max-width:900px){.nav-links{gap:14px}.nav-links a{font-size:.75rem}.hero-grid{gap:35px}.hero-frame img{height:470px}.about-grid{gap:42px}.cards{grid-template-columns:repeat(2,1fr)}.skill-groups{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(3,1fr)}}
     @media(max-width:700px){.container{width:min(100% - 34px,var(--max))}.section{padding:76px 0}.nav{height:68px}.menu-btn{display:block}.nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:#151515;border-bottom:1px solid var(--line);padding:18px 22px 23px;flex-direction:column;align-items:stretch;gap:15px}.nav-links.open{display:flex}.nav-links a{font-size:.9rem}.nav-cta{text-align:center}.hero{padding:62px 0 68px;min-height:unset}.hero-grid{grid-template-columns:1fr;gap:45px}.hero h1{font-size:clamp(3.15rem,16vw,5rem)}.hero-visual{width:min(82%,390px);margin:0 auto}.hero-frame img{height:440px}.photo-tag{left:-22px}.strip-grid{grid-template-columns:1fr}.strip-item{border-right:0;border-bottom:1px solid var(--line);padding:18px 22px}.strip-item:last-child{border:0}.about-grid{grid-template-columns:1fr;gap:40px}.about-photo{width:min(82%,390px);margin:0 auto}.about-photo img{height:430px}.cards,.split,.cert-grid,.skill-groups,.edu-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:9px}.gallery-item{min-height:150px}.gallery-item img{height:190px}.contact-panel{grid-template-columns:1fr;gap:25px}.footer-row{flex-direction:column;align-items:flex-start}.hero-meta{gap:13px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  
+    /* Premium motion and interaction layer */
+    html{scroll-behavior:smooth}
+    body{overflow-x:hidden}
+    body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    body>*{position:relative;z-index:1}
+    .scroll-progress{position:fixed;top:0;left:0;width:0;height:3px;z-index:9999;background:linear-gradient(90deg,#8f6b2d,var(--gold2),#fff0bf);box-shadow:0 0 14px rgba(201,164,92,.65);pointer-events:none}
+    .hero{isolation:isolate}
+    .hero:before{content:"";position:absolute;width:620px;height:620px;right:-220px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.13),rgba(201,164,92,0) 68%);z-index:-1;animation:ambientDrift 12s ease-in-out infinite alternate}
+    .hero h1 span,.section-head h2 .gold,.contact-panel h2 .gold{background:linear-gradient(110deg,#a77d37,#f0d79c 48%,#b88d45);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero-frame{animation:portraitFloat 7s ease-in-out infinite;transition:box-shadow .5s,border-color .5s}
+    .hero-frame:hover{box-shadow:0 35px 100px rgba(201,164,92,.16),0 25px 80px #0008;border-color:rgba(224,193,132,.8)}
+    .btn{position:relative;overflow:hidden;isolation:isolate}
+    .btn:after{content:"";position:absolute;inset:-120% auto -120% -35%;width:25%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:left .65s}
+    .btn:hover:after{left:125%}
+    .card,.cert,.edu,.skill-box,.contact-link,.strip-item{transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s,box-shadow .35s}
+    .card:hover,.cert:hover,.edu:hover,.skill-box:hover{transform:translateY(-7px);border-color:rgba(201,164,92,.42);box-shadow:0 18px 45px rgba(0,0,0,.28),0 0 24px rgba(201,164,92,.045)}
+    .contact-link:hover{transform:translateX(5px);border-color:rgba(201,164,92,.38);background:#2b2822}
+    .gallery-item{transition:transform .4s,border-color .4s,box-shadow .4s}
+    .gallery-item:hover{transform:translateY(-5px);border-color:rgba(201,164,92,.55);box-shadow:0 18px 38px #0008}
+    .nav-links a{position:relative}
+    .nav-links a:not(.nav-cta):after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--gold);transition:right .25s}
+    .nav-links a:hover:after,.nav-links a.active:after{right:0}
+    .nav-links a.active{color:var(--gold)}
+    .brand-mark{transition:transform .35s,box-shadow .35s}
+    .brand:hover .brand-mark{transform:rotate(-8deg) scale(1.06);box-shadow:0 0 24px rgba(201,164,92,.22)}
+    .reveal{filter:blur(4px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.75,.25,1),filter .8s ease}
+    .reveal.visible{filter:blur(0)}
+    .lightbox{backdrop-filter:blur(14px);opacity:0;transition:opacity .25s ease}
+    .lightbox.open{opacity:1}
+    .lightbox img{transform:scale(.94);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+    .lightbox.open img{transform:scale(1)}
+    @keyframes portraitFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+    @keyframes ambientDrift{from{transform:translate3d(0,0,0) scale(.92)}to{transform:translate3d(-35px,28px,0) scale(1.08)}}
+    @media(max-width:700px){.hero-frame{animation:none}.hero:before{right:-390px}.scroll-progress{height:2px}}
+    @media(prefers-reduced-motion:reduce){.hero-frame,.hero:before{animation:none!important}.reveal{filter:none!important}}
+
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <header class="topbar">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Satpal Swami home"><span class="brand-mark">S</span><span class="brand-name">SATPAL <em>SWAMI</em></span></a>
@@ -193,6 +231,15 @@
     lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeLightbox();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeLightbox();navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}});
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',event=>{const target=document.querySelector(a.getAttribute('href'));if(target){event.preventDefault();target.scrollIntoView({behavior:'smooth'});}}));
+
+    const progressBar=document.getElementById('scrollProgress');
+    const updateScrollProgress=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const pct=max>0?(window.scrollY/max)*100:0;progressBar.style.width=pct+'%';};
+    updateScrollProgress();window.addEventListener('scroll',updateScrollProgress,{passive:true});window.addEventListener('resize',updateScrollProgress);
+    const sectionLinks=[...document.querySelectorAll('.nav-links a[href^="#"]')];
+    const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){sectionLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
+    document.querySelectorAll('main section[id]').forEach(section=>sectionObserver.observe(section));
+    document.querySelectorAll('.cards,.skill-groups,.gallery-grid,.cert-grid,.edu-grid').forEach(group=>[...group.children].forEach((item,index)=>{item.style.transitionDelay=Math.min(index*65,260)+'ms';}));
+
   </script>
 </body>
 </html>
